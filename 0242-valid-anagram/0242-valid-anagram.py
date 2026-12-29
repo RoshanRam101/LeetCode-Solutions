@@ -8,11 +8,14 @@ class Solution:
                 map1[char1] = 1
             else:
                 map1[char1] +=1
-        map2 = {}
         for char2 in t:
-            if char2 not in map2:
-                map2[char2] = 1
+            if char2 not in map1:
+                return False
             else:
-                map2[char2] +=1
-        return map1 == map2
+                map1[char2] -=1
+    
+        for num in map1.values():
+            if num != 0:
+                return False
+        return True
 
