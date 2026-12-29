@@ -1,12 +1,10 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        hashMap = {}
-        for i in range(len(nums)):
-            remainder = target - nums[i]
-            if remainder in hashMap:
-                return [i, hashMap[remainder]]
-            hashMap[nums[i]] = i
-
-
-
+        map = {}
+        for num in range(len(nums)):
+            if target - nums[num] in map:
+                return [map[target-nums[num]], num]
+            else:
+                if nums[num] not in map:
+                    map[nums[num]] = num
         
