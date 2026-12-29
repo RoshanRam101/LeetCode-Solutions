@@ -3,6 +3,6 @@ class Solution:
 
         map = dict(Counter(nums))
 
-        sortMap = dict(sorted(map.items(), key = lambda item: item[1], reverse = True))
-        finalList = list(sortMap.keys())
+        sortedMap = dict(sorted(map.items(), key = lambda item: item[1], reverse = True))
+        finalList = list(sortedMap.keys())
         return finalList[:k]
