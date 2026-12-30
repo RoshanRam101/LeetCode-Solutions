@@ -13,11 +13,10 @@ class Solution:
             i+=1
 
         i = len(nums) - 2 
-        right = [1]
+        right = [1] * len(nums)
         while i >= 0:
-            right.append(right[-1] * nums[i+1])
+            right[i] = right[i+1] * nums[i+1]
             i-=1 
-        right = right[::-1]
 
         returnList = []
         for index in range(len(left)):
