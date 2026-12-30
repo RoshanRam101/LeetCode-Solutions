@@ -5,15 +5,15 @@ class Solution:
         1. make a list of prefix product of everything to the left of the index
         2. make another list of prefix product of everything to the right of the index
         """
-
-        left = [1]
+        n = len(nums)
+        left = [1] * n
         i = 1
-        while i < len(nums):
-            left.append(left[i-1] * nums[i-1])
+        while i < n:
+            left[i] = left[i-1] * nums[i-1]
             i+=1
 
-        i = len(nums) - 2 
-        right = [1] * len(nums)
+        i = n - 2 
+        right = [1] * n
         while i >= 0:
             right[i] = right[i+1] * nums[i+1]
             i-=1 
