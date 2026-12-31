@@ -2,12 +2,15 @@ class Solution:
     def longestConsecutive(self, nums: list[int]) -> int:
         numSet = set(nums)
         maxCount = 0
-        for number in numSet:
-            if (number-1) not in numSet:
+        for num in numSet:
+            if num - 1 not in numSet:
                 count = 1
-                while (number + 1) in numSet:
+                curr = num
+                while curr + 1 in numSet:
                     count+=1
-                    number+=1
-                if count > maxCount:
-                    maxCount = count
+                    curr+=1
+                maxCount = max(maxCount, count)
         return maxCount
+
+
+        
