@@ -16,3 +16,4 @@ class Solution:
                     cols[c].add(num)
                     boxes[(r//3, c//3)].add(num)
         return True
+        
