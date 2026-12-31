@@ -1,11 +1,5 @@
 class Solution:
     def isValidSudoku(self, board: list[list[str]]) -> bool:
-        """
-        3 sets
-        1. 1 set for rows
-        1. 1 set for columns
-        1. 1 set for every square 
-        """
         rows = defaultdict(set)
         cols = defaultdict(set)
         boxes = defaultdict(set)
